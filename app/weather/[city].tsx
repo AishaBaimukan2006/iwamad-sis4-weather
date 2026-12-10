@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import {
   ActivityIndicator,
   Pressable,
@@ -11,6 +12,7 @@ import { Link, Stack, useLocalSearchParams } from 'expo-router';
 import { useCityWeather } from '../../src/api/useWeather';
 import { describeWeather } from '../../src/lib/describeWeather';
 import { useTheme } from '../../src/theme';
+import { useRecentSearches } from '../../src/storage/RecentSearchesContext';
 import type { Theme } from '../../src/theme';
 
 export default function WeatherScreen() {
@@ -19,6 +21,11 @@ export default function WeatherScreen() {
   const { city } = useLocalSearchParams<{ city: string }>();
   const name = city ?? '';
   const { data, isPending, isError, error, refetch, isRefetching } = useCityWeather(name);
+  const { add } = useRecentSearches();
+
+  useEffect(() => {
+    if (data) add(data.city.name);
+  }, [data]);
 
   if (isPending) {
     return (
