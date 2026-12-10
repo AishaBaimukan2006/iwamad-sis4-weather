@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
 import { useTheme } from '../src/theme';
 import type { Theme } from '../src/theme';
+import RecentList from '../src/components/RecentList';
 
 export default function SearchScreen() {
   const theme = useTheme();
@@ -46,6 +47,8 @@ export default function SearchScreen() {
       >
         <Text style={styles.buttonText}>Search</Text>
       </Pressable>
+
+      <RecentList />
 
     </View>
   );
