@@ -11,8 +11,7 @@ export function useCityWeather(name: string) {
       const weather = await getCurrentWeather(city.latitude, city.longitude);
       return { city, weather };
     },
-    staleTime: 5 * 60 * 1000, // 5 minutes: a repeated search is shown at once from the cache
-    // Do not retry an unknown city: it will not appear a few seconds later
+    staleTime: 5 * 60 * 1000,
     retry: (count, error) => error.message !== 'City not found' && count < 2,
     enabled: name.trim().length > 0,
   });

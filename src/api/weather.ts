@@ -6,9 +6,9 @@ export type City = {
 };
 
 export type CurrentWeather = {
-  temperature: number; // °C
-  humidity: number; // %
-  weatherCode: number; // Open-Meteo code, turned into a word by describeWeather
+  temperature: number;
+  humidity: number;
+  weatherCode: number;
 };
 
 const GEO_URL = 'https://geocoding-api.open-meteo.com/v1/search';
@@ -21,7 +21,6 @@ export async function searchCity(name: string): Promise<City> {
     throw new Error(`Geocoding failed: ${response.status}`);
   }
   const json = await response.json();
-  // For an unknown city Open-Meteo returns no "results" field
   if (!json.results || json.results.length === 0) {
     throw new Error('City not found');
   }
