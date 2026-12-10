@@ -1,8 +1,5 @@
 import { Platform, useColorScheme } from 'react-native';
 
-// Part B: our own look. Every screen takes its colours, font sizes and font from here,
-// so no colour or size is typed inside a screen.
-
 const font = Platform.select({
   ios: 'Avenir Next',
   android: 'sans-serif',
@@ -46,7 +43,6 @@ export type Theme = {
   font: string;
 };
 
-// light: white + violet
 export const lightTheme: Theme = {
   dark: false,
   colors: {
@@ -65,7 +61,6 @@ export const lightTheme: Theme = {
   font,
 };
 
-// dark: black + violet
 export const darkTheme: Theme = {
   dark: true,
   colors: {
@@ -84,7 +79,6 @@ export const darkTheme: Theme = {
   font,
 };
 
-// Picks the theme from the phone's dark/light setting.
 export function useTheme(): Theme {
   const scheme = useColorScheme();
   return scheme === 'dark' ? darkTheme : lightTheme;
